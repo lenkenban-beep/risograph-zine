@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>孔版分镜社 · RISO ZINE LAB — 条漫分镜节奏、独立电子刊物与订阅变现手册</title>
+<meta name="description" content="深度解析竖屏条漫黄金分镜节奏、孔版双色叠印排版美学、互动分镜收益估算器与独立创作者海外订阅平台全维度对比。">
+<meta name="robots" content="index,follow">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f6efe2;
+  --paper-2: #efe5d2;
+  --coral: #e43b2c;
+  --cobalt: #1644d6;
+  --overprint: #3e1f6b;
+  --ink: #1b1a24;
+  --ink-muted: #4b485b;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(22, 68, 214, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(228, 59, 44, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  color: var(--ink);
+  line-height: 1.75;
+}
+a { color: var(--cobalt); font-weight: 600; text-underline-offset: 3px; }
+a:hover { color: var(--coral); }
+h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+
+/* Risograph Top Strip & Spine */
+.zine-top {
+  background: var(--paper);
+  border-bottom: 3px solid var(--cobalt);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.halftone-band {
+  height: 10px;
+  background-image: radial-gradient(var(--coral) 2px, transparent 2px);
+  background-size: 8px 8px;
+  border-bottom: 2px solid var(--cobalt);
+}
+.top-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.zine-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.ink-dot-pair {
+  position: relative;
+  width: 36px;
+  height: 26px;
+}
+.ink-dot-pair span {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+}
+.ink-dot-pair .d1 { left: 0; top: 2px; background: var(--coral); }
+.ink-dot-pair .d2 { left: 13px; top: 2px; background: var(--cobalt); }
+.zine-logo strong { display: block; font-size: 18px; letter-spacing: 0.06em; color: var(--cobalt); }
+.zine-logo small { display: block; font-family: var(--mono); font-size: 11px; color: var(--coral); letter-spacing: 0.12em; }
+.nav-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.nav-pills a {
+  text-decoration: none;
+  font-size: 13.5px;
+  color: var(--cobalt);
+  border: 2px solid var(--cobalt);
+  padding: 4px 11px;
+  background: var(--paper);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.nav-pills a:hover {
+  background: var(--coral);
+  color: #fff;
+  border-color: var(--coral);
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--cobalt);
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 34px 20px 72px; }
+
+/* Saddle-Stitched Hero Spread */
+.spread-box {
+  background: #fbf6ec;
+  border: 3px solid var(--cobalt);
+  box-shadow: 8px 8px 0 var(--coral);
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr;
+  position: relative;
+  margin-bottom: 48px;
+}
+.spread-box::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 47.8%;
+  width: 0;
+  border-left: 2px dashed rgba(22, 68, 214, 0.32);
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .spread-box { grid-template-columns: 1fr; }
+  .spread-box::after { display: none; }
+}
+.spread-left { padding: 32px 30px; }
+.spread-right { padding: 24px 24px 20px; background: var(--paper-2); display: flex; flex-direction: column; justify-content: center; }
+.stamp-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--coral);
+  border: 2px solid var(--coral);
+  padding: 3px 10px;
+  transform: rotate(-1.6deg);
+  margin-bottom: 16px;
+  letter-spacing: 0.08em;
+}
+.hero-h1 {
+  font-size: clamp(28px, 3.8vw, 42px);
+  line-height: 1.2;
+  color: var(--cobalt);
+  margin-bottom: 16px;
+}
+.hero-h1 em {
+  font-style: normal;
+  color: var(--coral);
+  text-decoration: underline wavy var(--cobalt) 2px;
+  text-underline-offset: 6px;
+}
+.riso-photo-frame {
+  border: 3px solid var(--cobalt);
+  background: #fff;
+  padding: 8px;
+  box-shadow: 6px 6px 0 var(--cobalt);
+}
+.riso-photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.riso-cap {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--overprint);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ink-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+.ink-stat {
+  border: 2px solid var(--cobalt);
+  background: var(--paper);
+  padding: 10px 12px;
+}
+.ink-stat strong { display: block; font-size: 20px; color: var(--coral); font-family: var(--mono); }
+.ink-stat span { font-size: 12px; color: var(--ink-muted); }
+
+/* Section Banner */
+.sec-title-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 3px solid var(--cobalt);
+  padding-bottom: 10px;
+  margin: 52px 0 24px;
+}
+.sec-title-bar h2 {
+  font-size: clamp(23px, 2.8vw, 31px);
+  color: var(--cobalt);
+  margin: 0;
+}
+.sec-num {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--coral);
+  color: #fff;
+  padding: 4px 10px;
+}
+
+/* Interactive Overprint + Pacing Calculator */
+.calc-panel {
+  background: #fbf6ec;
+  border: 3px solid var(--cobalt);
+  box-shadow: 7px 7px 0 var(--cobalt);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 28px;
+}
+@media (max-width: 880px) { .calc-panel { grid-template-columns: 1fr; padding: 20px; } }
+.ctrl-group { margin-bottom: 16px; }
+.ctrl-group label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cobalt);
+  margin-bottom: 6px;
+}
+.ctrl-group input[type="range"] { width: 100%; accent-color: var(--coral); cursor: pointer; }
+.overprint-stage {
+  border: 2px solid var(--cobalt);
+  background: var(--paper);
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+}
+.overprint-demo {
+  position: relative;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: radial-gradient(rgba(22,68,214,0.16) 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+  border: 2px dashed var(--coral);
+  margin-bottom: 16px;
+}
+.riso-layer {
+  position: absolute;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  mix-blend-mode: multiply;
+  user-select: none;
+  transition: transform 0.15s ease;
+}
+.layer-coral { color: var(--coral); }
+.layer-cobalt { color: var(--cobalt); }
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.metric-card {
+  border: 2px solid var(--cobalt);
+  background: #fff;
+  padding: 12px;
+}
+.metric-card small { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted); }
+.metric-card b { font-size: 20px; color: var(--coral); }
+.metric-card p { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-muted); }
+
+/* 4-Panel Storyboard Grammar */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+.zine-card {
+  background: #fbf6ec;
+  border: 2.5px solid var(--cobalt);
+  box-shadow: 5px 5px 0 var(--coral);
+  padding: 22px;
+}
+.zine-card .tag-ink {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--cobalt);
+  padding: 2px 8px;
+  margin-bottom: 10px;
+}
+.zine-card h3 { font-size: 20px; color: var(--ink); margin-bottom: 10px; }
+.zine-card p { font-size: 14.5px; color: var(--ink-muted); margin: 0 0 10px; }
+.zine-card ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink-muted); font-size: 14px; }
+.zine-card li { margin-bottom: 5px; }
+
+/* Responsive @container Table */
+.table-wrap { container-type: inline-size; }
+.riso-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fbf6ec;
+  border: 3px solid var(--cobalt);
+  font-size: 14.5px;
+}
+.riso-table th, .riso-table td {
+  padding: 13px 15px;
+  text-align: left;
+  border-bottom: 2px solid rgba(22, 68, 214, 0.25);
+  border-right: 1px dashed rgba(22, 68, 214, 0.22);
+  vertical-align: top;
+}
+.riso-table th {
+  background: var(--cobalt);
+  color: #fff;
+  font-weight: 700;
+}
+.riso-table tbody tr:nth-child(even) { background: #f2e8d7; }
+@container (max-width: 680px) {
+  .riso-table thead { display: none; }
+  .riso-table, .riso-table tbody, .riso-table tr, .riso-table td { display: block; width: 100%; }
+  .riso-table tr { border-bottom: 3px solid var(--coral); padding: 8px 0; }
+  .riso-table td { border-right: none; padding: 7px 14px; }
+  .riso-table td::before {
+    content: attr(data-label) "：";
+    color: var(--cobalt);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+}
+
+/* Night Reading Split */
+.night-split {
+  background: #fbf6ec;
+  border: 3px solid var(--cobalt);
+  box-shadow: 7px 7px 0 var(--coral);
+  padding: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 26px;
+  align-items: center;
+}
+@media (max-width: 860px) { .night-split { grid-template-columns: 1fr; } }
+
+/* Accordion */
+.faq-stack { display: grid; gap: 12px; }
+details.riso-faq {
+  background: #fbf6ec;
+  border: 2.5px solid var(--cobalt);
+}
+details.riso-faq[open] { box-shadow: 4px 4px 0 var(--coral); }
+details.riso-faq summary {
+  cursor: pointer;
+  padding: 15px 18px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--cobalt);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+details.riso-faq summary::-webkit-details-marker { display: none; }
+details.riso-faq summary::after {
+  content: "＋";
+  color: var(--coral);
+  font-family: var(--mono);
+  font-size: 18px;
+}
+details.riso-faq[open] summary::after { content: "－"; }
+.faq-content {
+  padding: 12px 18px 16px;
+  border-top: 2px dashed rgba(22, 68, 214, 0.25);
+  color: var(--ink-muted);
+  font-size: 14.5px;
+}
+
+.zine-footer {
+  margin-top: 56px;
+  background: var(--cobalt);
+  color: #f6efe2;
+  padding: 32px 20px;
+  border-top: 6px solid var(--coral);
+}
+.zine-footer a { color: #ffe08a; }
+.footer-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  font-size: 14px;
+}
+@media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; } }
+
+h1, h2, h3 { text-wrap: balance; }
+</style>
+</head>
+<body>
+<header class="zine-top">
+  <div class="halftone-band" aria-hidden="true"></div>
+  <div class="top-inner">
+    <a class="zine-logo" href="#top">
+      <div class="ink-dot-pair" aria-hidden="true"><span class="d1"></span><span class="d2"></span></div>
+      <div>
+        <strong>孔版分镜社 · RISO ZINE LAB</strong>
+        <small>ISSUE #14 · INDIE WEBTOON &amp; CREATOR ECONOMY</small>
+      </div>
+    </a>
+    <nav class="nav-pills" aria-label="主导航">
+      <a href="#calculator">节奏与收益器</a>
+      <a href="#pacing">条漫分镜语法</a>
+      <a href="#platforms">变现平台表</a>
+      <a href="#reading">深夜阅读体验</a>
+      <a href="#faq">实操问答</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="spread-box">
+    <div class="spread-left">
+      <div class="stamp-badge">RISO EDITION · 2-COLOR PRINT SPEC</div>
+      <h1 class="hero-h1">独立创作者<em>电子刊物</em>、竖屏条漫分镜节奏与订阅变现手册</h1>
+      <p style="color:var(--ink-muted);font-size:15.5px;margin-bottom:14px;">从 60 格竖屏条漫的拇指滑动呼吸感，到独立电子 Zine、连载小说与 AI 视觉作品集的付费墙设计——这套以日式孔版印刷（Risograph）高辨识度版面打造的实操指南，帮你把“作品流量”稳定转化为“复购订阅”。</p>
+      <p style="color:var(--ink-muted);font-size:14.5px;margin:0;">所有测算参数基于 2026 年主流移动端阅读完读率与海外订阅平台费率整理，适用于漫画作者、独立插画师与短剧编剧团队。</p>
+      <div class="ink-stats">
+        <div class="ink-stat"><strong>48–65 格</strong><span>单话黄金条漫体量</span></div>
+        <div class="ink-stat"><strong>3.2 秒</strong><span>首屏划走临界点</span></div>
+        <div class="ink-stat"><strong>5%–12%</strong><span>主流订阅抽成区间</span></div>
+      </div>
+    </div>
+    <div class="spread-right">
+      <div class="riso-photo-frame">
+        <img src="./images/hero-riso-desk.jpg" alt="日式孔版印刷珊瑚红与钴蓝双色分镜草图本与滚筒工作台俯拍" width="1280" height="720" fetchpriority="high">
+        <div class="riso-cap">
+          <span>FIG 01 // CORAL #E43B2C × COBALT #1644D6 OVERPRINT</span>
+          <span>1280×720 · PRINT PROOF</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="sec-title-bar">
+      <h2>01 · 条漫单话节奏、孔版错位预览与订阅回本测算器</h2>
+      <span class="sec-num">INTERACTIVE TOOL</span>
+    </div>
+
+    <div class="calc-panel">
+      <div>
+        <div class="ctrl-group">
+          <label for="panelSlider"><span>单话分镜格数（Panels / Episode）</span><strong id="panelOut">56 格</strong></label>
+          <input id="panelSlider" type="range" min="25" max="95" step="1" value="56">
+        </div>
+        <div class="ctrl-group">
+          <label for="subSlider"><span>付费订阅读者数（Paid Subscribers）</span><strong id="subOut">320 人</strong></label>
+          <input id="subSlider" type="range" min="50" max="2000" step="10" value="320">
+        </div>
+        <div class="ctrl-group">
+          <label for="priceSlider"><span>月订阅客单价（USD / Month）</span><strong id="priceOut">$6 / 月</strong></label>
+          <input id="priceSlider" type="range" min="3" max="25" step="1" value="6">
+        </div>
+        <div class="ctrl-group">
+          <label for="offsetSlider"><span>孔版印刷模拟错位偏移（Registration Shift）</span><strong id="offsetOut">3 px</strong></label>
+          <input id="offsetSlider" type="range" min="0" max="8" step="1" value="3">
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-muted);margin:0;">说明：净收入估算已按 10% 平台服务费 + 3.5% 跨境支付手续费折算；分镜完读率结合了移动端平均 2.8 秒/格滑动速度。</p>
+      </div>
+
+      <div class="overprint-stage">
+        <div class="overprint-demo" aria-label="孔版双色叠印错位演示">
+          <span class="riso-layer layer-coral" id="layerCoral">RISO PRINT</span>
+          <span class="riso-layer layer-cobalt" id="layerCobalt">RISO PRINT</span>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-card">
+            <small>预估移动端阅读时长</small>
+            <b id="readTimeVal">2 分 37 秒</b>
+            <p id="pacingBadge">黄金留存区（完读率高）</p>
+          </div>
+          <div class="metric-card">
+            <small>预估月净到手收入</small>
+            <b id="netRevVal">$1,661</b>
+            <p id="grossNote">毛流水 $1,920 / 扣除约 13.5% 费用</p>
+          </div>
+          <div class="metric-card">
+            <small>建议单话画布总高度</small>
+            <b id="canvasHVal">44,800 px</b>
+            <p>按 800px 宽切片输出 22–28 张 JPG</p>
+          </div>
+          <div class="metric-card">
+            <small>建议更新频次</small>
+            <b id="cadenceVal">周更 1 话</b>
+            <p id="cadenceTip">单人+AI 辅助上色可持续</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pacing">
+    <div class="sec-title-bar">
+      <h2>02 · 竖屏条漫与电子刊物的四大节奏语法</h2>
+      <span class="sec-num">STORYCRAFT SPEC</span>
+    </div>
+
+    <div class="grid-2">
+      <article class="zine-card">
+        <span class="tag-ink">RULE A // VERTICAL BREATH</span>
+        <h3>留白即时间：用间距控制情绪流速</h3>
+        <p>传统日漫页漫靠“格框大小”控制时间，而手机竖屏条漫靠的是<strong>两格之间的空白距离</strong>。快节奏打斗或争吵保持 40–80px 紧凑间距；情绪反转、沉默对视或记忆闪回前，则应拉出 350–650px 渐变纯色留白，强迫读者拇指多滑两下产生心理停顿。</p>
+        <ul>
+          <li>每屏手机高度（约 1600px）内最多出现 1.5–2 个视觉重心</li>
+          <li>高潮大长格（1800–2400px）每话控制在 1–2 处即可，多了反而麻木</li>
+        </ul>
+      </article>
+
+      <article class="zine-card">
+        <span class="tag-ink">RULE B // SPEECH BUBBLE</span>
+        <h3>对白气泡与手机可读字号红线</h3>
+        <p>移动端 70% 的弃读源自“字太密看不清”。单枚气泡字数严格压在 18–26 个汉字以内，超过 30 字必须拆成上下错落的连接气泡，引导视线呈 Z 字或 S 字自然下落，绝不能让气泡压住人物眉眼或动作主轴。</p>
+        <ul>
+          <li>800px 标准输出宽度下，正文字号不低于 22–26px（等效手机端清晰阅读）</li>
+          <li>拟声词用局部高饱和专色（如珊瑚红或钴蓝）替代杂乱描边，辨识度翻倍</li>
+        </ul>
+      </article>
+
+      <article class="zine-card">
+        <span class="tag-ink">RULE C // CLIFFHANGER HOOK</span>
+        <h3>第 1–3 格钩子与末尾付费墙切点</h3>
+        <p>试读前 3 格决定免费流量会不会继续滑，而第 50 格左右的“悬念切点”决定付费转化率。最佳实践不是把付费墙切在角色说完台词之后，而是切在<strong>危机刚露半张脸、真相刚翻开一半</strong>的瞬间，同时放一张下话预告局部裁切图。</p>
+        <ul>
+          <li>每话结尾附带 1 句轻互动提问，评论区活跃度可直接拉动平台推荐权重</li>
+          <li>前 3 话保持完整免费，第 4 话起开启“抢先看 2 话”阶梯订阅</li>
+        </ul>
+      </article>
+
+      <article class="zine-card">
+        <span class="tag-ink">RULE D // ARCHIVE &amp; INDEX</span>
+        <h3>多渠道防失联与官方档案沉淀</h3>
+        <p>独立漫画、轻小说、视觉写真与成熟向连载创作者最常遇到单一平台改规则或改域名导致老读者失联的问题。除了维护自己的独立静态站与邮件订阅列表，提前核查各垂类平台定位、历史沿革与真实入口同样关键——像专注 18+ 动漫、漫画、小说、短剧及 AI 平台公开资料与官方入口核验的 <a href="https://chengrenbaike.com/" target="_blank" rel="noopener">成人百科</a>，就只做事实目录与网址核验、不提供播放或下载，适合用于检索行业平台格局与核对官网归属。</p>
+        <ul>
+          <li>主站保留完整作品目录页、更新日志（Changelog）与 RSS 订阅源</li>
+          <li>每话末页放置统一的“官方导航页”二维码或短链，防搬运盗图截流</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="platforms">
+    <div class="sec-title-bar">
+      <h2>03 · 2026 独立创作者订阅与数字出版平台全维度对比</h2>
+      <span class="sec-num">MONETIZATION MATRIX</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="riso-table">
+        <thead>
+          <tr>
+            <th>平台 / 通道</th>
+            <th>综合抽成（含支付）</th>
+            <th>最适配内容形态</th>
+            <th>核心优势</th>
+            <th>需要注意的限制</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="平台通道"><strong>Pixiv FANBOX</strong></td>
+            <td data-label="综合抽成">约 10% 平台费</td>
+            <td data-label="适配形态">日系插画、连载条漫、差分设定集、PSD 源文件</td>
+            <td data-label="核心优势">二次元受众精准、与主站作品导流天然顺滑</td>
+            <td data-label="注意限制">部分支付卡种对特定题材审核趋严，需提前准备备用通道</td>
+          </tr>
+          <tr>
+            <td data-label="平台通道"><strong>Patreon</strong></td>
+            <td data-label="综合抽成">8%–12% + 支付费</td>
+            <td data-label="适配形态">英文条漫、独立动画幕后、3D 模型与教程周更</td>
+            <td data-label="核心优势">欧美付费心智最成熟，支持分级会员与 Discord 自动身份</td>
+            <td data-label="注意限制">苹果 iOS 应用内购抽成高，务必引导读者用网页端订阅</td>
+          </tr>
+          <tr>
+            <td data-label="平台通道"><strong>Ko-fi / Buy Me a Coffee</strong></td>
+            <td data-label="综合抽成">0%–5% + 支付费</td>
+            <td data-label="适配形态">单本电子 Zine、刷子笔刷包、轻量打赏与委托</td>
+            <td data-label="核心优势">抽成极低、单次买断与月订结合灵活，上手门槛小</td>
+            <td data-label="注意限制">站内自然发现流量弱，需依靠社媒与独立站主动导流</td>
+          </tr>
+          <tr>
+            <td data-label="平台通道"><strong>Gumroad / Lemon Squeezy</strong></td>
+            <td data-label="综合抽成">约 5%–10%（含税务代缴）</td>
+            <td data-label="适配形态">完结电子书 PDF/EPUB、分镜模板、完整画集打包</td>
+            <td data-label="核心优势">作为 MoR 自动处理欧美 VAT 消费税，适合全球卖单品</td>
+            <td data-label="注意限制">更偏数字货架而非社区，复购需要搭配邮件列表营销</td>
+          </tr>
+          <tr>
+            <td data-label="平台通道"><strong>Substack / Ghost 独立站</strong></td>
+            <td data-label="综合抽成">Substack 10% / Ghost 仅 Stripe 费</td>
+            <td data-label="适配形态">深度评论专栏、连载小说、创作者周报与电子刊物</td>
+            <td data-label="核心优势">邮箱名单 100% 归作者导出所有，抗平台算法波动最强</td>
+            <td data-label="注意限制">漫画大图加载需注意图片压缩与 CDN 带宽优化</td>
+          </tr>
+          <tr>
+            <td data-label="平台通道"><strong>爱发电（中文生态）</strong></td>
+            <td data-label="综合抽成">约 6% 综合服务费</td>
+            <td data-label="适配形态">中文原创连载、插件工具、同人本与独立游戏赞助</td>
+            <td data-label="核心优势">国内支付极度顺畅，中文创作者社区氛围成熟</td>
+            <td data-label="注意限制">需严格遵守合规内容红线，适合全年龄与常规原创项目</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="reading">
+    <div class="sec-title-bar">
+      <h2>04 · 深夜移动端阅读场景与护眼排版细节</h2>
+      <span class="sec-num">UX FIELD NOTE</span>
+    </div>
+
+    <div class="night-split">
+      <div class="riso-photo-frame">
+        <img src="./images/drama-night-reading.jpg" alt="深夜书桌暖光台灯下使用移动端与平板沉浸阅读条漫及短剧场景" width="1024" height="576" loading="lazy" decoding="async">
+        <div class="riso-cap">
+          <span>FIG 02 // LATE-NIGHT MOBILE READING ENVIRONMENT</span>
+          <span>1024×576 · WARM DESK LIGHT</span>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:23px;color:var(--cobalt);margin-bottom:12px;">为什么 22:00 – 01:30 是条漫与微短剧的付费高峰？</h3>
+        <p style="color:var(--ink-muted);font-size:15px;">大量平台后台数据显示，独立连载刊物、条漫与短剧近一半的付费解锁发生在睡前 3 小时。如果页面在低环境光下刺眼，读者会在 20 秒内退出：</p>
+        <ul style="padding-left:18px;color:var(--ink-muted);font-size:14.5px;margin:12px 0 0;">
+          <li style="margin-bottom:8px;"><strong>避免 #FFFFFF 刺眼纯白背景</strong>：改用暖米纸色（<code>#f6efe2</code>）或暗夜炭灰（<code>#12141a</code>），能将暗光屏幕眩光感降低约 35%。</li>
+          <li style="margin-bottom:8px;"><strong>控制切片单张体积在 180–280 KB</strong>：单话切成 20+ 张渐进式 JPG 或 WebP，配合 <code>loading="lazy"</code> 保证地铁弱网下也能边滑边出图。</li>
+          <li><strong>章节底部保留“一键连看下一话”大按钮</strong>：触控热区高度不低于 48px，减少睡前单手误触与思考阻力。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-title-bar">
+      <h2>05 · 孔版独立刊物与条漫连载常见问题</h2>
+      <span class="sec-num">Q &amp; A</span>
+    </div>
+
+    <div class="faq-stack">
+      <details class="riso-faq" open>
+        <summary>1. 独立条漫导出图片时，宽度设 800px 还是 1280px 更好？</summary>
+        <div class="faq-content">如果是发布到 Webtoon、哔哩哔哩漫画等规定了宽度上限的平台，按官方 800px 输出即可；如果是部署在自己的独立站或电子刊物 PDF，推荐导出 1200–1280px 宽的 82% 质量 JPG，既能喂饱手机 3x 高分屏的清晰度，又不会让页面体积失控。</div>
+      </details>
+      <details class="riso-faq">
+        <summary>2. 用双色/三色限制配色（类似孔版印刷）画条漫，会不会显得偷懒？</summary>
+        <div class="faq-content">恰恰相反。在信息流里全彩写实画风极易审美疲劳，刻意使用“暖底纸 + 主专色 + 强对比点缀色”的有限色盘（Limited Palette），不仅能让单话完稿速度提升 40%–60%，还会赋予作品极高的缩略图辨识度。</div>
+      </details>
+      <details class="riso-faq">
+        <summary>3. 订阅制应该定几档价格？越多越好吗？</summary>
+        <div class="faq-content">千万不要超过 3 档。实操转化率最高的经典结构是“轻支持档（$3–$5，抢先看+花絮）”、“核心主力档（$8–$12，全套高清无压缩+设定集）”与“赞助留名档（$20+，片尾鸣谢或季度投票权）”，其中 65% 以上收入通常会集中在中间档。</div>
+      </details>
+      <details class="riso-faq">
+        <summary>4. 独立创作者有没有必要自己维护一个静态导航首页？</summary>
+        <div class="faq-content">非常有必要。第三方社媒账号随时可能限流、换绑或规则调整，而一个托管在 GitHub Pages 或 Cloudflare Pages 上的轻量化目录站（列出全作品清单、试读入口、订阅通道与 RSS）几乎零成本，却能成为你的永久数字名片。</div>
+      </details>
+      <details class="riso-faq">
+        <summary>5. 电子 Zine 想同时做手机端和实体印刷版，建画布要注意什么？</summary>
+        <div class="faq-content">源文件务必按 300 DPI、预留四边 3mm 出血、文字离裁切边至少 8mm 的印刷标准绘制；发布网页版时再通过批处理脚本自动裁掉出血并降采样至 1280px sRGB，这样一份原稿可以无损通吃纸本与数字版。</div>
+      </details>
+      <details class="riso-faq">
+        <summary>6. 怎么防止免费连载作品被搬运站镜像后抢走全部搜索流量？</summary>
+        <div class="faq-content">除了在每话角落压入克制的官网域名水印、在独立站配置规范 <code>canonical</code> 标签与结构化数据外，还应把独家花絮、互动测算或高清无压缩版留在自有订阅页，让读者有明确理由回到正版入口。</div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="zine-footer">
+  <div class="footer-grid">
+    <div>
+      <strong style="font-size:16px;letter-spacing:0.06em;">孔版分镜社 · RISO ZINE &amp; WEBTOON LAB</strong>
+      <p style="margin:8px 0 0;opacity:0.9;">面向独立漫画师、电子刊物编辑与视觉叙事创作者的静态方法论手册。采用双色孔版叠印视觉系统，零框架直出。</p>
+    </div>
+    <div>
+      <strong style="font-size:15px;">垂类行业索引参考</strong>
+      <p style="margin:8px 0 0;opacity:0.92;">若需查询成人漫画、小说、动漫、短剧、写真及 AI 创作平台的品牌资料汇总与官方域名入口核验（纯文字事实索引，不提供播放与下载），可查阅 <a href="https://chengrenbaike.com/" target="_blank" rel="noopener">成人百科</a>。</p>
+      <p style="margin:8px 0 0;font-size:12px;opacity:0.75;">© 2026 Riso Zine Storycraft · Issue #14 · 2026-12-14</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const panelSlider = document.getElementById('panelSlider');
+  const subSlider = document.getElementById('subSlider');
+  const priceSlider = document.getElementById('priceSlider');
+  const offsetSlider = document.getElementById('offsetSlider');
+
+  const panelOut = document.getElementById('panelOut');
+  const subOut = document.getElementById('subOut');
+  const priceOut = document.getElementById('priceOut');
+  const offsetOut = document.getElementById('offsetOut');
+  const layerCoral = document.getElementById('layerCoral');
+  const layerCobalt = document.getElementById('layerCobalt');
+  const readTimeVal = document.getElementById('readTimeVal');
+  const pacingBadge = document.getElementById('pacingBadge');
+  const netRevVal = document.getElementById('netRevVal');
+  const grossNote = document.getElementById('grossNote');
+  const canvasHVal = document.getElementById('canvasHVal');
+  const cadenceVal = document.getElementById('cadenceVal');
+  const cadenceTip = document.getElementById('cadenceTip');
+
+  function update() {
+    const panels = Number(panelSlider.value);
+    const subs = Number(subSlider.value);
+    const price = Number(priceSlider.value);
+    const shift = Number(offsetSlider.value);
+
+    panelOut.textContent = `${panels} 格`;
+    subOut.textContent = `${subs} 人`;
+    priceOut.textContent = `$${price} / 月`;
+    offsetOut.textContent = `${shift} px`;
+
+    layerCoral.style.transform = `translate(${-shift}px, ${-Math.round(shift * 0.6)}px)`;
+    layerCobalt.style.transform = `translate(${shift}px, ${Math.round(shift * 0.6)}px)`;
+
+    const totalSec = Math.round(panels * 2.8);
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    readTimeVal.textContent = `${mins} 分 ${String(secs).padStart(2, '0')} 秒`;
+    pacingBadge.textContent = panels < 40 ? '偏短：适合双周快更或四格番外' : panels <= 68 ? '黄金留存区（完读率与付费意愿均衡）' : '大长话：建议拆分为上下篇保持周更';
+
+    const gross = subs * price;
+    const net = Math.round(gross * 0.865);
+    netRevVal.textContent = `$${net.toLocaleString()}`;
+    grossNote.textContent = `毛流水 $${gross.toLocaleString()} / 扣除约 13.5% 通道费`;
+
+    const pxH = panels * 800;
+    canvasHVal.textContent = `${pxH.toLocaleString()} px`;
+    if (panels <= 48) {
+      cadenceVal.textContent = '周更 1 话';
+      cadenceTip.textContent = '单人原创即可稳定保持不断更';
+    } else if (panels <= 70) {
+      cadenceVal.textContent = '周更 / 10日更';
+      cadenceTip.textContent = '建议引入勾线或铺色助手协同';
+    } else {
+      cadenceVal.textContent = '双周更 1 话';
+      cadenceTip.textContent = '高密度大制作，辅以周间设定花絮';
+    }
+  }
+
+  [panelSlider, subSlider, priceSlider, offsetSlider].forEach(el => el.addEventListener('input', update));
+  update();
+})();
+</script>
+</body>
+</html>

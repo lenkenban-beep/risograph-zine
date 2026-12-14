@@ -1,0 +1,4 @@
+【GitHub Pages 部署说明 — 孔版分镜社（Risograph 双色印刷独立刊物风）】
+1. 在 GitHub 新建公开仓库。
+2. 将本文件夹内的 index.html、robots.txt、sitemap.xml、.nojekyll 以及 images 整个文件夹上传至仓库根目录。
+3. 在仓库 Settings -> Pages -> Source 选择 Deploy from a branch (main / root) 保存即可上线。
